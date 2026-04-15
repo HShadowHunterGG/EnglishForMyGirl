@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1 | Hello! Nice to Meet You</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --green: #16a34a;
+            --green-light: #dcfce7;
+            --orange: #ea580c;
+            --orange-light: #fff7ed;
+            --purple: #7c3aed;
+            --purple-light: #ede9fe;
+            --red: #dc2626;
+            --red-light: #fef2f2;
+            --yellow: #ca8a04;
+            --yellow-light: #fefce8;
+            --cyan: #0891b2;
+            --cyan-light: #ecfeff;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb, #3b82f6);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 { font-size: 1.3rem; font-weight: 700; }
+        .header-left span { font-size: 0.85rem; opacity: 0.8; }
+
+        .progress-bar-container {
+            width: 200px;
+            text-align: right;
+        }
+
+        .progress-label { font-size: 0.8rem; opacity: 0.8; margin-bottom: 4px; }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #fbbf24;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* ===== NAV TABS ===== */
+        .nav-tabs {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-tabs-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 0;
+        }
+
+        .nav-tab {
+            padding: 14px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover { color: var(--primary); }
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* ===== HERO ===== */
+        .hero-card {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '👋';
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 120px;
+            opacity: 0.15;
+        }
+
+        .hero-card .unit-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero-card h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 8px; }
+        .hero-card .subtitle { font-size: 1.1rem; opacity: 0.9; margin-bottom: 20px; }
+
+        .hero-meta {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        /* ===== OBJECTIVES ===== */
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .objective-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--green);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .objective-card .check {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: var(--green-light);
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .objective-card p { font-size: 0.95rem; }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .card-icon.blue { background: var(--primary-light); }
+        .card-icon.green { background: var(--green-light); }
+        .card-icon.orange { background: var(--orange-light); }
+        .card-icon.purple { background: var(--purple-light); }
+        .card-icon.red { background: var(--red-light); }
+        .card-icon.yellow { background: var(--yellow-light); }
+        .card-icon.cyan { background: var(--cyan-light); }
+
+        .card-title { font-size: 1.2rem; font-weight: 700; }
+        .card-subtitle { font-size: 0.85rem; color: var(--text-secondary); }
+
+        /* ===== GREETINGS INTERACTIVE ===== */
+        .greetings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .greeting-card {
+            background: var(--primary-light);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .greeting-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .greeting-card.playing {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .greeting-card .emoji { font-size: 2rem; margin-bottom: 8px; display: block; }
+        .greeting-card .english { font-size: 1.1rem; font-weight: 700; color: var(--primary-dark); }
+        .greeting-card .spanish { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; }
+        .greeting-card .context { font-size: 0.75rem; color: var(--text-secondary); margin-top: 6px; font-style: italic; }
+
+        /* ===== ALPHABET ===== */
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .letter-btn {
+            aspect-ratio: 1;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+        }
+
+        .letter-btn:hover {
+            border-color: var(--purple);
+            background: var(--purple-light);
+            color: var(--purple);
+            transform: scale(1.05);
+        }
+
+        .letter-btn.active {
+            border-color: var(--purple);
+            background: var(--purple);
+            color: white;
+        }
+
+        .pronunciation-display {
+            text-align: center;
+            padding: 20px;
+            background: var(--purple-light);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .pronunciation-display .big-letter {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--purple);
+        }
+
+        .pronunciation-display .phonetic {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-top: 5px;
+        }
+
+        /* ===== SPELLING PRACTICE ===== */
+        .spelling-area {
+            text-align: center;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 2px dashed var(--border);
+        }
+
+        .spelling-word {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .spelling-input-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .spelling-letter-input {
+            width: 45px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .spelling-letter-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        .spelling-letter-input.correct { border-color: var(--green); background: var(--green-light); }
+        .spelling-letter-input.wrong { border-color: var(--red); background: var(--red-light); }
+
+        /* ===== NUMBERS ===== */
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 10px;
+        }
+
+        .number-card {
+            background: var(--cyan-light);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .number-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .number-card .num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--cyan);
+        }
+
+        .number-card .word {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* ===== GRAMMAR ===== */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .grammar-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .grammar-table th:first-child { border-radius: 8px 0 0 0; }
+        .grammar-table th:last-child { border-radius: 0 8px 0 0; }
+
+        .grammar-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .grammar-table tr:nth-child(even) { background: #f8fafc; }
+        .grammar-table tr:hover { background: var(--primary-light); }
+
+        .grammar-table .highlight { color: var(--primary); font-weight: 700; }
+
+        /* ===== EXERCISES ===== */
+        .exercise {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .exercise-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .exercise-question {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .exercise-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            padding: 12px 18px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .option-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+        .option-btn.correct { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 600; }
+        .option-btn.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+        .option-btn.disabled { pointer-events: none; opacity: 0.7; }
+
+        .exercise-feedback {
+            margin-top: 12px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback-correct { display: block; background: var(--green-light); color: var(--green); }
+        .feedback-wrong { display: block; background: var(--red-light); color: var(--red); }
+
+        /* ===== FILL IN THE BLANK ===== */
+        .fill-blank {
+            display: inline;
+        }
+
+        .blank-input {
+            width: 100px;
+            padding: 4px 10px;
+            border: none;
+            border-bottom: 2px solid var(--primary);
+            background: var(--primary-light);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            outline: none;
+            text-align: center;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .blank-input.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+        .blank-input.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); }
+
+        /* ===== DIALOGUE ===== */
+        .dialogue-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dialogue-bubble {
+            padding: 15px 20px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            max-width: 80%;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .bubble-left {
+            background: var(--primary-light);
+            border-bottom-left-radius: 4px;
+            margin-right: auto;
+        }
+
+        .bubble-right {
+            background: var(--green-light);
+            border-bottom-right-radius: 4px;
+            margin-left: auto;
+        }
+
+        .bubble-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+        }
+
+        .bubble-left .bubble-name { color: var(--primary); }
+        .bubble-right .bubble-name { color: var(--green); }
+
+        /* ===== BINGO ===== */
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            max-width: 340px;
+            margin: 0 auto 20px;
+        }
+
+        .bingo-cell {
+            aspect-ratio: 1;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            background: white;
+        }
+
+        .bingo-cell:hover { border-color: var(--orange); }
+
+        .bingo-cell.marked {
+            background: var(--orange);
+            color: white;
+            border-color: var(--orange);
+        }
+
+        .bingo-cell.called {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px var(--orange-light);
+        }
+
+        .bingo-caller {
+            text-align: center;
+            padding: 20px;
+            background: var(--orange-light);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .bingo-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--orange);
+        }
+
+        .bingo-word {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-top: 5px;
+        }
+
+        /* ===== FORM ACTIVITY ===== */
+        .form-activity {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+        .btn-green { background: var(--green); color: white; }
+        .btn-green:hover { background: #15803d; }
+
+        .btn-orange { background: var(--orange); color: white; }
+        .btn-orange:hover { background: #c2410c; }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover { background: var(--primary-light); }
+
+        /* ===== SCORE DISPLAY ===== */
+        .score-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--yellow-light);
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #fde68a;
+        }
+
+        .score-bar .label { font-weight: 600; color: var(--yellow); }
+        .score-bar .score { font-size: 1.3rem; font-weight: 800; color: var(--yellow); }
+
+        /* ===== MATCHING GAME ===== */
+        .match-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .match-column { display: flex; flex-direction: column; gap: 10px; }
+
+        .match-item {
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            background: white;
+        }
+
+        .match-item:hover { border-color: var(--primary); }
+        .match-item.selected { border-color: var(--primary); background: var(--primary-light); }
+        .match-item.matched { border-color: var(--green); background: var(--green-light); color: var(--green); pointer-events: none; }
+        .match-item.wrong-match { border-color: var(--red); background: var(--red-light); }
+
+        /* ===== TWO COLUMN GRID ===== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-card { padding: 30px 20px; }
+            .hero-card h2 { font-size: 1.8rem; }
+            .hero-card::before { display: none; }
+            .two-col { grid-template-columns: 1fr; }
+            .match-container { grid-template-columns: 1fr; }
+            .nav-tab { padding: 12px 14px; font-size: 0.8rem; }
+            .header-content { flex-direction: column; gap: 10px; }
+            .progress-bar-container { width: 100%; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section.active { animation: fadeIn 0.4s ease; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake { animation: shake 0.3s ease; }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .pop { animation: pop 0.3s ease; }
+
+        /* ===== TOOLTIP ===== */
+        .tip {
+            background: var(--yellow-light);
+            border-left: 4px solid var(--yellow);
+            padding: 14px 18px;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .tip strong { color: var(--yellow); }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <h1>📘 Unit 1: Hello! Nice to Meet You</h1>
+                <span>Semanas 1-2 · 10 horas</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-label">Progreso: <span id="progress-text">0%</span></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== NAV TABS ===== -->
+    <div class="nav-tabs">
+        <div class="nav-tabs-inner">
+            <div class="nav-tab active" onclick="showSection('overview')">📋 Inicio</div>
+            <div class="nav-tab" onclick="showSection('greetings')">👋 Saludos</div>
+            <div class="nav-tab" onclick="showSection('alphabet')">🔤 Alfabeto</div>
+            <div class="nav-tab" onclick="showSection('numbers')">🔢 Números</div>
+            <div class="nav-tab" onclick="showSection('grammar')">📝 Gramática</div>
+            <div class="nav-tab" onclick="showSection('vocabulary')">📚 Vocabulario</div>
+            <div class="nav-tab" onclick="showSection('practice')">💬 Práctica</div>
+            <div class="nav-tab" onclick="showSection('activities')">🎮 Actividades</div>
+            <div class="nav-tab" onclick="showSection('evaluation')">✅ Evaluación</div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+
+        <!-- ==================== -->
+        <!-- SECTION: OVERVIEW -->
+        <!-- ==================== -->
+        <div class="section active" id="sec-overview">
+            <div class="hero-card">
+                <span class="unit-badge">UNIDAD 1 · BEGINNER A1</span>
+                <h2>Hello! Nice to Meet You</h2>
+                <p class="subtitle">Presentaciones y saludos — From Zero to Communication</p>
+                <div class="hero-meta">
+                    <div class="hero-meta-item">📅 Semanas 1–2</div>
+                    <div class="hero-meta-item">⏰ 10 horas</div>
+                    <div class="hero-meta-item">🎯 4 objetivos</div>
+                    <div class="hero-meta-item">📝 8 actividades</div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 1.3rem; margin-bottom: 15px;">🎯 Objetivos de Aprendizaje</h3>
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <div class="check">✓</div>
+                    <p>Saludar y despedirse en diferentes contextos (formal e informal)</p>
+                </div>
+                <div class="objective-card">
+                    <div class="check">✓</div>
+                    <p>Presentarse a sí mismo y a otras personas</p>
+                </div>
+                <div class="objective-card">
+                    <div class="check">✓</div>
+                    <p>Deletrear su nombre usando el alfabeto en inglés</p>
+                </div>
+                <div class="objective-card">
+                    <div class="check">✓</div>
+                    <p>Usar números del 0 al 20</p>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon blue">📖</div>
+                        <div>
+                            <div class="card-title">Habilidades a Desarrollar</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--primary-light);border-radius:8px;">
+                            <span>🎧</span><strong>Listening:</strong> Identificar saludos en audios
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--green-light);border-radius:8px;">
+                            <span>🗣️</span><strong>Speaking:</strong> Diálogos de presentación
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--orange-light);border-radius:8px;">
+                            <span>📖</span><strong>Reading:</strong> Tarjetas de identificación
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--purple-light);border-radius:8px;">
+                            <span>✍️</span><strong>Writing:</strong> Formularios personales
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon green">✦</div>
+                        <div>
+                            <div class="card-title">Contenido Gramatical</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                        <div style="padding:10px;background:#f8fafc;border-radius:8px;border-left:3px solid var(--primary);">
+                            <strong>Verb to be</strong> (am, is, are) — affirmative
+                        </div>
+                        <div style="padding:10px;background:#f8fafc;border-radius:8px;border-left:3px solid var(--green);">
+                            <strong>Subject pronouns</strong> (I, you, he, she, it, we, they)
+                        </div>
+                        <div style="padding:10px;background:#f8fafc;border-radius:8px;border-left:3px solid var(--purple);">
+                            <strong>Possessive adjectives</strong> (my, your, his, her)
+                        </div>
+                        <div style="padding:10px;background:#f8fafc;border-radius:8px;border-left:3px solid var(--orange);">
+                            <strong>Articles:</strong> a / an
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== -->
+        <!-- SECTION: GREETINGS -->
+        <!-- ==================== -->
+        <div class="section" id="sec-greetings">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">👋</div>
+                    <div>
+                        <div class="card-title">Greetings & Farewells</div>
+                        <div class="card-subtitle">Haz clic en cada tarjeta para escuchar la pronunciación</div>
+                    </div>
+                </div>
+
+                <!-- Pronunciation Display Area -->
+                <div class="pronunciation-display" id="greeting-display" style="display:none; margin-bottom:25px; background:var(--primary-light);">
+                    <div class="big-letter" id="greeting-big" style="font-size:2.2rem; color:var(--primary);">Hello</div>
+                    <div class="phonetic" id="greeting-phonetic" style="font-size:1.1rem;">/həˈloʊ/</div>
+                    <div id="greeting-spanish" style="font-size:0.95rem; color:var(--text-secondary); margin-top:5px;">Hola</div>
+                    <div style="margin-top:10px;">
+                        <button class="btn btn-primary" onclick="replayGreeting()" style="padding:8px 18px; font-size:0.85rem;">
+                            🔊 Escuchar de nuevo
+                        </button>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom:12px;color:var(--green);">✅ Saludos (Greetings)</h4>
+                <div class="greetings-grid" style="margin-bottom:20px;">
+                    <div class="greeting-card" onclick="playGreeting(this, 'Good morning', '/ɡʊd ˈmɔːrnɪŋ/', 'Buenos días')">
+                        <span class="emoji">🌅</span>
+                        <div class="english">Good morning</div>
+                        <div class="spanish">Buenos días</div>
+                        <div class="context">Antes de las 12:00 PM</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'Good afternoon', '/ɡʊd ˌæftərˈnuːn/', 'Buenas tardes')">
+                        <span class="emoji">☀️</span>
+                        <div class="english">Good afternoon</div>
+                        <div class="spanish">Buenas tardes</div>
+                        <div class="context">12:00 PM - 6:00 PM</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'Good evening', '/ɡʊd ˈiːvnɪŋ/', 'Buenas noches (saludo)')">
+                        <span class="emoji">🌙</span>
+                        <div class="english">Good evening</div>
+                        <div class="spanish">Buenas noches (saludo)</div>
+                        <div class="context">Después de las 6:00 PM</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'Hello', '/həˈloʊ/', 'Hola')">
+                        <span class="emoji">😊</span>
+                        <div class="english">Hello</div>
+                        <div class="spanish">Hola</div>
+                        <div class="context">Cualquier momento</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'Hi', '/haɪ/', 'Hola (informal)')">
+                        <span class="emoji">✋</span>
+                        <div class="english">Hi</div>
+                        <div class="spanish">Hola (informal)</div>
+                        <div class="context">Informal / Amigos</div>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom:12px;color:var(--red);">👋 Despedidas (Farewells)</h4>
+                <div class="greetings-grid" style="margin-bottom:20px;">
+                    <div class="greeting-card" onclick="playGreeting(this, 'Goodbye', '/ɡʊdˈbaɪ/', 'Adiós')">
+                        <span class="emoji">👋</span>
+                        <div class="english">Goodbye</div>
+                        <div class="spanish">Adiós</div>
+                        <div class="context">Formal / General</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'See you later', '/siː juː ˈleɪtər/', 'Nos vemos luego')">
+                        <span class="emoji">✌️</span>
+                        <div class="english">See you later</div>
+                        <div class="spanish">Nos vemos luego</div>
+                        <div class="context">Informal</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'Good night', '/ɡʊd naɪt/', 'Buenas noches (despedida)')">
+                        <span class="emoji">🌃</span>
+                        <div class="english">Good night</div>
+                        <div class="spanish">Buenas noches (despedida)</div>
+                        <div class="context">Al despedirse de noche</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'Nice to meet you', '/naɪs tə miːt juː/', 'Mucho gusto')">
+                        <span class="emoji">🤗</span>
+                        <div class="english">Nice to meet you</div>
+                        <div class="spanish">Mucho gusto</div>
+                        <div class="context">Al conocer a alguien</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'See you tomorrow', '/siː juː təˈmɒroʊ/', 'Nos vemos mañana')">
+                        <span class="emoji">📅</span>
+                        <div class="english">See you tomorrow</div>
+                        <div class="spanish">Nos vemos mañana</div>
+                        <div class="context">Al despedirse por el día</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'Have a nice day', '/hæv ə naɪs deɪ/', 'Que tengas un buen día')">
+                        <span class="emoji">🌞</span>
+                        <div class="english">Have a nice day</div>
+                        <div class="spanish">Que tengas un buen día</div>
+                        <div class="context">Cortesía al despedirse</div>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom:12px;color:var(--purple);">🤝 Presentaciones (Introductions)</h4>
+                <div class="greetings-grid">
+                    <div class="greeting-card" onclick="playGreeting(this, 'My name is', '/maɪ neɪm ɪz/', 'Mi nombre es')">
+                        <span class="emoji">🏷️</span>
+                        <div class="english">My name is...</div>
+                        <div class="spanish">Mi nombre es...</div>
+                        <div class="context">Formal</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'I am from', '/aɪ æm frʌm/', 'Soy de...')">
+                        <span class="emoji">🌍</span>
+                        <div class="english">I'm from...</div>
+                        <div class="spanish">Soy de...</div>
+                        <div class="context">Decir tu origen</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'What is your name', '/wʌt ɪz jɔːr neɪm/', '¿Cómo te llamas?')">
+                        <span class="emoji">❓</span>
+                        <div class="english">What's your name?</div>
+                        <div class="spanish">¿Cómo te llamas?</div>
+                        <div class="context">Preguntar el nombre</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'Where are you from', '/wɛr ɑːr juː frʌm/', '¿De dónde eres?')">
+                        <span class="emoji">🗺️</span>
+                        <div class="english">Where are you from?</div>
+                        <div class="spanish">¿De dónde eres?</div>
+                        <div class="context">Preguntar el origen</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'How are you', '/haʊ ɑːr juː/', '¿Cómo estás?')">
+                        <span class="emoji">💬</span>
+                        <div class="english">How are you?</div>
+                        <div class="spanish">¿Cómo estás?</div>
+                        <div class="context">Saludo + cortesía</div>
+                    </div>
+                    <div class="greeting-card" onclick="playGreeting(this, 'I am fine thank you', '/aɪ æm faɪn θæŋk juː/', 'Estoy bien, gracias')">
+                        <span class="emoji">👍</span>
+                        <div class="english">I'm fine, thank you</div>
+                        <div class="spanish">Estoy bien, gracias</div>
+                        <div class="context">Respuesta cortés</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listen & Choose Exercise -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon cyan">🎧</div>
+                    <div>
+                        <div class="card-title">Listening: Escucha y selecciona</div>
+                        <div class="card-subtitle">Haz clic en 🔊 para escuchar y elige la respuesta correcta</div>
+                    </div>
+                </div>
+                <div id="listening-exercises">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Greeting Situation Exercise -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">⚡</div>
+                    <div>
+                        <div class="card-title">Ejercicio: ¿Qué saludo usas?</div>
+                        <div class="card-subtitle">Selecciona el saludo correcto para cada situación</div>
+                    </div>
+                </div>
+                <div id="greeting-exercises">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Pronunciation Tips -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">💡</div>
+                    <div>
+                        <div class="card-title">Pronunciation Tips</div>
+                        <div class="card-subtitle">Consejos para mejorar tu pronunciación</div>
+                    </div>
+                </div>
+                <div class="tip">
+                    <strong>💡 "Good morning" vs "Good evening":</strong> "Morning" suena como /ˈmɔːrnɪŋ/ (la "r" es suave). "Evening" suena como /ˈiːvnɪŋ/ (la primera sílaba suena como la letra "E").
+                </div>
+                <div class="tip">
+                    <strong>💡 "Nice to meet you":</strong> Se pronuncia rápido: /naɪs tə ˈmiːt juː/. El "to" se reduce a /tə/ (no se dice "tu").
+                </div>
+                <div class="tip">
+                    <strong>💡 Formal vs Informal:</strong>
+                    <br>Formal: "Good morning, Mr. Smith. How are you?"
+                    <br>Informal: "Hey! What's up?"
+                </div>
+                <div style="text-align:center;margin-top:15px;">
+                    <button class="btn btn-primary" onclick="practiceAllGreetings()">🔊 Escuchar todos los saludos</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== -->
+        <!-- SECTION: ALPHABET -->
+        <!-- ==================== -->
+        <div class="section" id="sec-alphabet">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">🔤</div>
+                    <div>
+                        <div class="card-title">The English Alphabet</div>
+                        <div class="card-subtitle">Haz clic en cada letra para ver su pronunciación</div>
+                    </div>
+                </div>
+
+                <div class="pronunciation-display" id="letter-display">
+                    <div class="big-letter" id="big-letter">A</div>
+                    <div class="phonetic" id="phonetic">/eɪ/</div>
+                </div>
+
+                <div class="alphabet-grid" id="alphabet-grid">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Spelling Practice -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">✍️</div>
+                    <div>
+                        <div class="card-title">Spelling Bee Practice</div>
+                        <div class="card-subtitle">Deletrea las siguientes palabras</div>
+                    </div>
+                </div>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> En inglés, deletrear es muy común. Practica diciendo cada letra en voz alta.
+                </div>
+                <div class="spelling-area" id="spelling-area">
+                    <!-- Generated by JS -->
+                </div>
+                <div style="text-align:center;margin-top:15px;">
+                    <button class="btn btn-primary" onclick="checkSpelling()">Verificar</button>
+                    <button class="btn btn-outline" onclick="nextSpellingWord()" style="margin-left:10px;">Siguiente →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== -->
+        <!-- SECTION: NUMBERS -->
+        <!-- ==================== -->
+        <div class="section" id="sec-numbers">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon cyan">🔢</div>
+                    <div>
+                        <div class="card-title">Numbers 0–20</div>
+                        <div class="card-subtitle">Haz clic en cada número para ver cómo se escribe</div>
+                    </div>
+                </div>
+                <div class="numbers-grid" id="numbers-grid">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <!-- Number Match Exercise -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">🎯</div>
+                    <div>
+                        <div class="card-title">Ejercicio: Conecta número y palabra</div>
+                        <div class="card-subtitle">Selecciona un número y luego su palabra correcta</div>
+                    </div>
+                </div>
+                <div class="score-bar">
+                    <span class="label">Parejas encontradas:</span>
+                    <span class="score" id="match-score">0 / 6</span>
+                </div>
+                <div class="match-container" id="match-container">
+                    <!-- Generated by JS -->
+                </div>
+                <div style="text-align:center;margin-top:15px;">
+                    <button class="btn btn-outline" onclick="resetMatching()">🔄 Reiniciar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== -->
+        <!-- SECTION: GRAMMAR -->
+        <!-- ==================== -->
+        <div class="section" id="sec-grammar">
+            <!-- Verb to Be -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">📝</div>
+                    <div>
+                        <div class="card-title">Verb "To Be" — Affirmative</div>
+                        <div class="card-subtitle">El verbo más importante del inglés</div>
+                    </div>
+                </div>
+
+                <table class="grammar-table">
+                    <thead>
+                        <tr>
+                            <th>Subject Pronoun</th>
+                            <th>Verb to Be</th>
+                            <th>Contraction</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>I</td><td class="highlight">am</td><td>I'm</td><td>I <strong>am</strong> a student.</td></tr>
+                        <tr><td>You</td><td class="highlight">are</td><td>You're</td><td>You <strong>are</strong> from Mexico.</td></tr>
+                        <tr><td>He</td><td class="highlight">is</td><td>He's</td><td>He <strong>is</strong> a teacher.</td></tr>
+                        <tr><td>She</td><td class="highlight">is</td><td>She's</td><td>She <strong>is</strong> Dominican.</td></tr>
+                        <tr><td>It</td><td class="highlight">is</td><td>It's</td><td>It <strong>is</strong> a book.</td></tr>
+                        <tr><td>We</td><td class="highlight">are</td><td>We're</td><td>We <strong>are</strong> friends.</td></tr>
+                        <tr><td>They</td><td class="highlight">are</td><td>They're</td><td>They <strong>are</strong> students.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Possessive Adjectives -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">✦</div>
+                    <div>
+                        <div class="card-title">Possessive Adjectives</div>
+                    </div>
+                </div>
+                <table class="grammar-table">
+                    <thead>
+                        <tr><th>Subject</th><th>Possessive</th><th>Español</th><th>Example</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>I</td><td class="highlight">my</td><td>mi/mis</td><td><strong>My</strong> name is Carlos.</td></tr>
+                        <tr><td>You</td><td class="highlight">your</td><td>tu/tus</td><td><strong>Your</strong> phone number is 555-1234.</td></tr>
+                        <tr><td>He</td><td class="highlight">his</td><td>su (de él)</td><td><strong>His</strong> name is Pedro.</td></tr>
+                        <tr><td>She</td><td class="highlight">her</td><td>su (de ella)</td><td><strong>Her</strong> last name is García.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Articles a / an -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon purple">📌</div>
+                    <div>
+                        <div class="card-title">Articles: A / An</div>
+                    </div>
+                </div>
+                <div class="two-col">
+                    <div style="padding:20px;background:var(--primary-light);border-radius:12px;">
+                        <h4 style="color:var(--primary);margin-bottom:10px;">A → Consonant sounds</h4>
+                        <p>a <strong>book</strong>, a <strong>student</strong>, a <strong>teacher</strong>, a <strong>phone</strong>, a <strong>university</strong></p>
+                    </div>
+                    <div style="padding:20px;background:var(--green-light);border-radius:12px;">
+                        <h4 style="color:var(--green);margin-bottom:10px;">An → Vowel sounds</h4>
+                        <p>an <strong>apple</strong>, an <strong>email</strong>, an <strong>idea</strong>, an <strong>orange</strong>, an <strong>hour</strong></p>
+                    </div>
+                </div>
+                <div class="tip" style="margin-top:15px;">
+                    <strong>💡 Ojo:</strong> Se usa "a <em>university</em>" (suena /juː/) y "an <em>hour</em>" (la H es muda). ¡Depende del <em>sonido</em>, no de la letra!
+                </div>
+            </div>
+
+            <!-- Grammar Exercises -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">⚡</div>
+                    <div>
+                        <div class="card-title">Ejercicios de Gramática</div>
+                        <div class="card-subtitle">Completa con am, is, are</div>
+                    </div>
+                </div>
+                <div id="grammar-exercises">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== -->
+        <!-- SECTION: VOCABULARY -->
+        <!-- ==================== -->
+        <div class="section" id="sec-vocabulary">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">🌎</div>
+                    <div>
+                        <div class="card-title">Countries & Nationalities</div>
+                    </div>
+                </div>
+                <table class="grammar-table">
+                    <thead>
+                        <tr><th>Country</th><th>Nationality</th><th>País</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Dominican Republic</td><td class="highlight">Dominican</td><td>República Dominicana</td></tr>
+                        <tr><td>United States</td><td class="highlight">American</td><td>Estados Unidos</td></tr>
+                        <tr><td>Mexico</td><td class="highlight">Mexican</td><td>México</td></tr>
+                        <tr><td>Colombia</td><td class="highlight">Colombian</td><td>Colombia</td></tr>
+                        <tr><td>Brazil</td><td class="highlight">Brazilian</td><td>Brasil</td></tr>
+                        <tr><td>Spain</td><td class="highlight">Spanish</td><td>España</td></tr>
+                        <tr><td>France</td><td class="highlight">French</td><td>Francia</td></tr>
+                        <tr><td>Japan</td><td class="highlight">Japanese</td><td>Japón</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">👔</div>
+                    <div>
+                        <div class="card-title">Titles (Títulos)</div>
+                    </div>
+                </div>
+                <div class="greetings-grid">
+                    <div class="greeting-card">
+                        <span class="emoji">👨‍💼</span>
+                        <div class="english">Mr.</div>
+                        <div class="spanish">Señor (hombre)</div>
+                        <div class="context">Mr. Smith</div>
+                    </div>
+                    <div class="greeting-card">
+                        <span class="emoji">👩‍💼</span>
+                        <div class="english">Mrs.</div>
+                        <div class="spanish">Señora (casada)</div>
+                        <div class="context">Mrs. Johnson</div>
+                    </div>
+                    <div class="greeting-card">
+                        <span class="emoji">👩</span>
+                        <div class="english">Ms.</div>
+                        <div class="spanish">Señora/Señorita (general)</div>
+                        <div class="context">Ms. Davis</div>
+                    </div>
+                    <div class="greeting-card">
+                        <span class="emoji">👧</span>
+                        <div class="english">Miss</div>
+                        <div class="spanish">Señorita (soltera)</div>
+                        <div class="context">Miss López</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== -->
+        <!-- SECTION: PRACTICE -->
+        <!-- ==================== -->
+        <div class="section" id="sec-practice">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon green">💬</div>
+                    <div>
+                        <div class="card-title">Model Dialogue: Meeting Someone New</div>
+                        <div class="card-subtitle">Lee y practica este diálogo en voz alta</div>
+                    </div>
+                </div>
+                <div class="dialogue-container">
+                    <div class="dialogue-bubble bubble-left">
+                        <div class="bubble-name">Ana</div>
+                        Hello! My name is Ana. What's your name?
+                    </div>
+                    <div class="dialogue-bubble bubble-right">
+                        <div class="bubble-name">Carlos</div>
+                        Hi, Ana! I'm Carlos. Nice to meet you!
+                    </div>
+                    <div class="dialogue-bubble bubble-left">
+                        <div class="bubble-name">Ana</div>
+                        Nice to meet you too! Where are you from?
+                    </div>
+                    <div class="dialogue-bubble bubble-right">
+                        <div class="bubble-name">Carlos</div>
+                        I'm from the Dominican Republic. I'm Dominican. And you?
+                    </div>
+                    <div class="dialogue-bubble bubble-left">
+                        <div class="bubble-name">Ana</div>
+                        I'm from Mexico. I'm Mexican. How old are you?
+                    </div>
+                    <div class="dialogue-bubble bubble-right">
+                        <div class="bubble-name">Carlos</div>
+                        I'm twenty years old. And you?
+                    </div>
+                    <div class="dialogue-bubble bubble-left">
+                        <div class="bubble-name">Ana</div>
+                        I'm nineteen. Well, goodbye Carlos! See you later!
+                    </div>
+                    <div class="dialogue-bubble bubble-right">
+                        <div class="bubble-name">Carlos</div>
+                        Goodbye Ana! See you!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fill in Dialogue -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">✏️</div>
+                    <div>
+                        <div class="card-title">Complete the Dialogue</div>
+                        <div class="card-subtitle">Escribe la palabra que falta</div>
+                    </div>
+                </div>
+                <div id="fill-dialogue">
+                    <!-- Generated by JS -->
+                </div>
+                <div style="text-align:center;margin-top:15px;">
+                    <button class="btn btn-green" onclick="checkDialogue()">✓ Verificar respuestas</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== -->
+        <!-- SECTION: ACTIVITIES -->
+        <!-- ==================== -->
+        <div class="section" id="sec-activities">
+            <!-- Bingo -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon orange">🎮</div>
+                    <div>
+                        <div class="card-title">Bingo: Numbers 0–20</div>
+                        <div class="card-subtitle">Haz clic en "Llamar número" y marca el número en tu cartón</div>
+                    </div>
+                </div>
+
+                <div class="bingo-caller" id="bingo-caller">
+                    <div class="bingo-number" id="bingo-number">—</div>
+                    <div class="bingo-word" id="bingo-word">Haz clic en "Llamar número"</div>
+                </div>
+
+                <div class="bingo-grid" id="bingo-grid">
+                    <!-- Generated by JS -->
+                </div>
+
+                <div style="text-align:center;">
+                    <button class="btn btn-orange" onclick="callBingoNumber()">📢 Llamar número</button>
+                    <button class="btn btn-outline" onclick="resetBingo()" style="margin-left:10px;">🔄 Nuevo cartón</button>
+                </div>
+            </div>
+
+            <!-- Registration Form Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon blue">📋</div>
+                    <div>
+                        <div class="card-title">Activity: Fill in the Registration Form</div>
+                        <div class="card-subtitle">Completa el formulario con tu información personal en inglés</div>
+                    </div>
+                </div>
+                <div class="form-activity">
+                    <div class="form-title">📝 STUDENT REGISTRATION FORM</div>
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" class="form-input" placeholder="e.g., Carlos" id="form-firstname">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" class="form-input" placeholder="e.g., Pérez" id="form-lastname">
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="text" class="form-input" placeholder="e.g., twenty" id="form-age">
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" class="form-input" placeholder="e.g., Dominican Republic" id="form-country">
+                    </div>
+                    <div class="form-group">
+                        <label>Nationality</label>
+                        <input type="text" class="form-input" placeholder="e.g., Dominican" id="form-nationality">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="text" class="form-input" placeholder="e.g., carlos@email.com" id="form-email">
+                    </div>
+                    <div style="text-align:center;margin-top:20px;">
+                        <button class="btn btn-primary" onclick="submitForm()">Submit Form ✓</button>
+                    </div>
+                    <div id="form-result" style="display:none;margin-top:20px;padding:20px;background:var(--green-light);border-radius:10px;color:var(--green);text-align:center;font-weight:600;">
+                        ✅ Great job! Your form is complete!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== -->
+        <!-- SECTION: EVALUATION -->
+        <!-- ==================== -->
+        <div class="section" id="sec-evaluation">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon red">✅</div>
+                    <div>
+                        <div class="card-title">Final Evaluation — Unit 1</div>
+                        <div class="card-subtitle">Completa todas las preguntas para obtener tu calificación</div>
+                    </div>
+                </div>
+
+                <div class="score-bar">
+                    <span class="label">Puntuación:</span>
+                    <span class="score" id="eval-score">0 / 10</span>
+                </div>
+
+                <div id="eval-questions">
+                    <!-- Generated by JS -->
+                </div>
+
+                <div style="text-align:center;margin-top:20px;">
+                    <button class="btn btn-primary" onclick="submitEvaluation()" id="eval-submit">📊 Ver resultados</button>
+                </div>
+                <div id="eval-result" style="display:none;margin-top:20px;padding:30px;border-radius:12px;text-align:center;">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ============================
+        // NAVIGATION & PROGRESS
+        // ============================
+        let completedSections = new Set();
+
+        function showSection(name) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+            document.getElementById('sec-' + name).classList.add('active');
+            event.target.classList.add('active');
+
+            completedSections.add(name);
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgress() {
+            const total = 9;
+            const done = completedSections.size;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('progress-fill').style.width = pct + '%';
+            document.getElementById('progress-text').textContent = pct + '%';
+        }
+
+        // ============================
+        // GREETINGS
+        // ============================
+        // playGreeting is defined below with full audio + pronunciation support
+
+        // Greeting Exercises
+        const greetingExercises = [
+            { q: "Son las 8:00 AM. Llegas a la oficina. ¿Qué dices?", options: ["Good evening", "Good morning", "Good night", "See you later"], correct: 1 },
+            { q: "Conoces a alguien por primera vez. ¿Qué dices?", options: ["Goodbye", "See you later", "Nice to meet you", "Good night"], correct: 2 },
+            { q: "Son las 10:00 PM y te vas a dormir. ¿Qué dices?", options: ["Good morning", "Good afternoon", "Hello", "Good night"], correct: 3 },
+            { q: "Son las 3:00 PM. Saludas a tu profesor. ¿Qué dices?", options: ["Good morning", "Good afternoon", "Good night", "Good evening"], correct: 1 }
+        ];
+
+        function renderGreetingExercises() {
+            const container = document.getElementById('greeting-exercises');
+            container.innerHTML = greetingExercises.map((ex, i) => `
+                <div class="exercise">
+                    <div class="exercise-label">Situación ${i + 1}</div>
+                    <div class="exercise-question">${ex.q}</div>
+                    <div class="exercise-options" id="greet-opts-${i}">
+                        ${ex.options.map((opt, j) => `
+                            <button class="option-btn" onclick="checkGreeting(${i}, ${j})">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <div class="exercise-feedback" id="greet-fb-${i}"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkGreeting(exIdx, optIdx) {
+            const ex = greetingExercises[exIdx];
+            const opts = document.querySelectorAll(`#greet-opts-${exIdx} .option-btn`);
+            const fb = document.getElementById(`greet-fb-${exIdx}`);
+
+            opts.forEach((o, i) => {
+                o.classList.add('disabled');
+                if (i === ex.correct) o.classList.add('correct');
+                if (i === optIdx && i !== ex.correct) o.classList.add('wrong');
+            });
+
+            if (optIdx === ex.correct) {
+                fb.textContent = '✅ ¡Correcto! Excellent!';
+                fb.className = 'exercise-feedback feedback-correct';
+            } else {
+                fb.textContent = '❌ Incorrecto. La respuesta correcta es: ' + ex.options[ex.correct];
+                fb.className = 'exercise-feedback feedback-wrong';
+            }
+        }
+
+        // ============================
+        // ALPHABET
+        // ============================
+        const alphabetData = {
+            'A': '/eɪ/', 'B': '/biː/', 'C': '/siː/', 'D': '/diː/', 'E': '/iː/',
+            'F': '/ɛf/', 'G': '/dʒiː/', 'H': '/eɪtʃ/', 'I': '/aɪ/', 'J': '/dʒeɪ/',
+            'K': '/keɪ/', 'L': '/ɛl/', 'M': '/ɛm/', 'N': '/ɛn/', 'O': '/oʊ/',
+            'P': '/piː/', 'Q': '/kjuː/', 'R': '/ɑːr/', 'S': '/ɛs/', 'T': '/tiː/',
+            'U': '/juː/', 'V': '/viː/', 'W': '/ˈdʌbəljuː/', 'X': '/ɛks/', 'Y': '/waɪ/',
+            'Z': '/zɛd/ or /ziː/'
+        };
+
+        function renderAlphabet() {
+            const grid = document.getElementById('alphabet-grid');
+            grid.innerHTML = Object.keys(alphabetData).map(letter => `
+                <button class="letter-btn" onclick="showLetter('${letter}', this)">${letter}</button>
+            `).join('');
+        }
+
+        function showLetter(letter, el) {
+            document.querySelectorAll('.letter-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('big-letter').textContent = letter;
+            document.getElementById('phonetic').textContent = alphabetData[letter];
+
+            // Try speech synthesis
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(letter);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // ============================
+        // SPELLING BEE
+        // ============================
+        const spellingWords = ['HELLO', 'NAME', 'STUDENT', 'TEACHER', 'MORNING', 'FRIEND', 'COUNTRY', 'NUMBER', 'PHONE', 'EMAIL'];
+        let currentSpellingIdx = 0;
+
+        function renderSpelling() {
+            const word = spellingWords[currentSpellingIdx];
+            const area = document.getElementById('spelling-area');
+
+            area.innerHTML = `
+                <div style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:10px;">
+                    Palabra ${currentSpellingIdx + 1} de ${spellingWords.length}
+                </div>
+                <div class="spelling-word">${word.split('').map(() => '_ ').join('')}</div>
+                <p style="margin-bottom:15px;color:var(--text-secondary);">Deletrea: <strong>"${word}"</strong></p>
+                <div class="spelling-input-row" id="spelling-inputs">
+                    ${word.split('').map((_, i) => `
+                        <input type="text" maxlength="1" class="spelling-letter-input" 
+                               id="spell-${i}" 
+                               oninput="autoNext(${i}, ${word.length})"
+                               onkeydown="handleSpellKey(event, ${i}, ${word.length})">
+                    `).join('')}
+                </div>
+                <div id="spelling-feedback" style="margin-top:10px;font-weight:600;"></div>
+            `;
+
+            // Focus first input
+            setTimeout(() => {
+                const first = document.getElementById('spell-0');
+                if (first) first.focus();
+            }, 100);
+        }
+
+        function autoNext(idx, total) {
+            const input = document.getElementById(`spell-${idx}`);
+            if (input.value && idx < total - 1) {
+                document.getElementById(`spell-${idx + 1}`).focus();
+            }
+        }
+
+        function handleSpellKey(e, idx, total) {
+            if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+                document.getElementById(`spell-${idx - 1}`).focus();
+            }
+        }
+
+        function checkSpelling() {
+            const word = spellingWords[currentSpellingIdx];
+            let allCorrect = true;
+
+            word.split('').forEach((letter, i) => {
+                const input = document.getElementById(`spell-${i}`);
+                if (input.value.toUpperCase() === letter) {
+                    input.classList.remove('wrong');
+                    input.classList.add('correct');
+                } else {
+                    input.classList.remove('correct');
+                    input.classList.add('wrong');
+                    allCorrect = false;
+                }
+            });
+
+            const fb = document.getElementById('spelling-feedback');
+            if (allCorrect) {
+                fb.innerHTML = '<span style="color:var(--green);">✅ Perfect spelling!</span>';
+            } else {
+                fb.innerHTML = `<span style="color:var(--red);">❌ Try again! The word is: ${word}</span>`;
+            }
+        }
+
+        function nextSpellingWord() {
+            currentSpellingIdx = (currentSpellingIdx + 1) % spellingWords.length;
+            renderSpelling();
+        }
+
+        // ============================
+        // NUMBERS 0-20
+        // ============================
+        const numberWords = [
+            'zero','one','two','three','four','five','six','seven','eight','nine','ten',
+            'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'
+        ];
+
+        function renderNumbers() {
+            const grid = document.getElementById('numbers-grid');
+            grid.innerHTML = numberWords.map((word, num) => `
+                <div class="number-card" onclick="speakNumber(${num}, this)">
+                    <div class="num">${num}</div>
+                    <div class="word">${word}</div>
+                </div>
+            `).join('');
+        }
+
+        function speakNumber(num, el) {
+            el.classList.add('pop');
+            setTimeout(() => el.classList.remove('pop'), 300);
+
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(numberWords[num]);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // ============================
+        // NUMBER MATCHING GAME
+        // ============================
+        let matchPairs = [];
+        let matchSelected = null;
+        let matchScore = 0;
+        let matchTotal = 6;
+
+        function initMatching() {
+            // Pick 6 random numbers
+            const available = [];
+            for (let i = 0; i <= 20; i++) available.push(i);
+            available.sort(() => Math.random() - 0.5);
+            matchPairs = available.slice(0, matchTotal);
+
+            matchSelected = null;
+            matchScore = 0;
+            document.getElementById('match-score').textContent = `0 / ${matchTotal}`;
+
+            const leftItems = [...matchPairs].sort(() => Math.random() - 0.5);
+            const rightItems = [...matchPairs].sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById('match-container');
+            container.innerHTML = `
+                <div class="match-column" id="match-left">
+                    ${leftItems.map(n => `
+                        <div class="match-item" data-value="${n}" data-side="left" onclick="selectMatch(this)">
+                            ${n}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="match-column" id="match-right">
+                    ${rightItems.map(n => `
+                        <div class="match-item" data-value="${n}" data-side="right" onclick="selectMatch(this)">
+                            ${numberWords[n]}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function selectMatch(el) {
+            if (el.classList.contains('matched')) return;
+
+            const side = el.dataset.side;
+            const value = parseInt(el.dataset.value);
+
+            if (!matchSelected) {
+                matchSelected = { el, side, value };
+                el.classList.add('selected');
+            } else {
+                if (matchSelected.side === side) {
+                    matchSelected.el.classList.remove('selected');
+                    matchSelected = { el, side, value };
+                    el.classList.add('selected');
+                } else {
+                    // Check match
+                    if (matchSelected.value === value) {
+                        matchSelected.el.classList.remove('selected');
+                        matchSelected.el.classList.add('matched');
+                        el.classList.add('matched');
+                        matchScore++;
+                        document.getElementById('match-score').textContent = `${matchScore} / ${matchTotal}`;
+
+                        if (matchScore === matchTotal) {
+                            setTimeout(() => alert('🎉 ¡Excelente! ¡Completaste todas las parejas!'), 300);
+                        }
+                    } else {
+                        matchSelected.el.classList.add('wrong-match');
+                        el.classList.add('wrong-match');
+                        const prev = matchSelected.el;
+                        setTimeout(() => {
+                            prev.classList.remove('selected', 'wrong-match');
+                            el.classList.remove('wrong-match');
+                        }, 600);
+                    }
+                    matchSelected = null;
+                }
+            }
+        }
+
+        function resetMatching() {
+            initMatching();
+        }
+
+        // ============================
+        // GRAMMAR EXERCISES
+        // ============================
+        const grammarExercises = [
+            { sentence: 'I ___ a student.', answer: 'am', options: ['am', 'is', 'are'] },
+            { sentence: 'She ___ from Mexico.', answer: 'is', options: ['am', 'is', 'are'] },
+            { sentence: 'They ___ friends.', answer: 'are', options: ['am', 'is', 'are'] },
+            { sentence: 'He ___ a teacher.', answer: 'is', options: ['am', 'is', 'are'] },
+            { sentence: 'We ___ students.', answer: 'are', options: ['am', 'is', 'are'] },
+            { sentence: 'You ___ Dominican.', answer: 'are', options: ['am', 'is', 'are'] },
+            { sentence: 'It ___ a book.', answer: 'is', options: ['am', 'is', 'are'] },
+            { sentence: 'I ___ from Santo Domingo.', answer: 'am', options: ['am', 'is', 'are'] }
+        ];
+
+        function renderGrammarExercises() {
+            const container = document.getElementById('grammar-exercises');
+            container.innerHTML = grammarExercises.map((ex, i) => `
+                <div class="exercise">
+                    <div class="exercise-label">Ejercicio ${i + 1}</div>
+                    <div class="exercise-question">${ex.sentence.replace('___', `<span class="fill-blank"><select id="gram-${i}" style="padding:6px 12px;border:2px solid var(--primary);border-radius:6px;font-size:1rem;font-weight:600;color:var(--primary);background:var(--primary-light);cursor:pointer;">
+                        <option value="">—</option>
+                        ${ex.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                    </select></span>`)}</div>
+                </div>
+            `).join('') + `
+                <div style="text-align:center;margin-top:15px;">
+                    <button class="btn btn-green" onclick="checkGrammar()">✓ Verificar respuestas</button>
+                </div>
+                <div id="grammar-result" style="display:none;margin-top:15px;padding:15px;border-radius:10px;text-align:center;font-weight:600;"></div>
+            `;
+        }
+
+        function checkGrammar() {
+            let correct = 0;
+            grammarExercises.forEach((ex, i) => {
+                const select = document.getElementById(`gram-${i}`);
+                if (select.value === ex.answer) {
+                    select.style.borderColor = 'var(--green)';
+                    select.style.background = 'var(--green-light)';
+                    select.style.color = 'var(--green)';
+                    correct++;
+                } else {
+                    select.style.borderColor = 'var(--red)';
+                    select.style.background = 'var(--red-light)';
+                    select.style.color = 'var(--red)';
+                }
+            });
+
+            const result = document.getElementById('grammar-result');
+            result.style.display = 'block';
+            const pct = Math.round((correct / grammarExercises.length) * 100);
+
+            if (pct === 100) {
+                result.style.background = 'var(--green-light)';
+                result.style.color = 'var(--green)';
+                result.textContent = `🎉 ¡Perfecto! ${correct}/${grammarExercises.length} (${pct}%)`;
+            } else if (pct >= 60) {
+                result.style.background = 'var(--yellow-light)';
+                result.style.color = 'var(--yellow)';
+                result.textContent = `👍 ¡Bien! ${correct}/${grammarExercises.length} (${pct}%) — Revisa los errores.`;
+            } else {
+                result.style.background = 'var(--red-light)';
+                result.style.color = 'var(--red)';
+                result.textContent = `📚 ${correct}/${grammarExercises.length} (${pct}%) — Repasa la gramática e intenta de nuevo.`;
+            }
+        }
+
+        // ============================
+        // FILL IN DIALOGUE
+        // ============================
+        const dialogueBlanks = [
+            { text: 'A: Hello! My _____ is María.', answer: 'name' },
+            { text: 'B: Hi María! I\'m Pedro. Nice to _____ you!', answer: 'meet' },
+            { text: 'A: Where _____ you from?', answer: 'are' },
+            { text: 'B: I\'m _____ Colombia. I\'m Colombian.', answer: 'from' },
+            { text: 'A: How _____ are you?', answer: 'old' },
+            { text: 'B: I\'m _____ years old.', answer: 'eighteen' }
+        ];
+
+        function renderDialogueBlanks() {
+            const container = document.getElementById('fill-dialogue');
+            container.innerHTML = dialogueBlanks.map((item, i) => `
+                <div class="exercise" style="padding:15px;">
+                    <p style="font-size:1rem;line-height:2;">
+                        ${item.text.replace('_____', `<input type="text" class="blank-input" id="dlg-${i}" placeholder="..." style="width:120px;">`)}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function checkDialogue() {
+            let correct = 0;
+            dialogueBlanks.forEach((item, i) => {
+                const input = document.getElementById(`dlg-${i}`);
+                if (input.value.trim().toLowerCase() === item.answer.toLowerCase()) {
+                    input.classList.remove('wrong');
+                    input.classList.add('correct');
+                    correct++;
+                } else {
+                    input.classList.remove('correct');
+                    input.classList.add('wrong');
+                    input.value = item.answer;
+                }
+            });
+
+            alert(`Resultado: ${correct}/${dialogueBlanks.length} correctas.`);
+        }
+
+        // ============================
+        // BINGO
+        // ============================
+        let bingoNumbers = [];
+        let bingoCalledNumbers = [];
+        let bingoBoard = [];
+
+        function initBingo() {
+            // Generate random board (4x5 = 20 unique numbers from 0-20)
+            const available = [];
+            for (let i = 0; i <= 20; i++) available.push(i);
+            available.sort(() => Math.random() - 0.5);
+            bingoBoard = available.slice(0, 20);
+            bingoCalledNumbers = [];
+
+            // Available numbers to call (all 0-20)
+            bingoNumbers = [];
+            for (let i = 0; i <= 20; i++) bingoNumbers.push(i);
+            bingoNumbers.sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('bingo-grid');
+            grid.innerHTML = bingoBoard.map((num, i) => `
+                <div class="bingo-cell" id="bingo-cell-${i}" data-num="${num}" onclick="markBingo(${i})">
+                    ${num}
+                </div>
+            `).join('');
+
+            document.getElementById('bingo-number').textContent = '—';
+            document.getElementById('bingo-word').textContent = 'Haz clic en "Llamar número"';
+        }
+
+        function callBingoNumber() {
+            if (bingoNumbers.length === 0) {
+                document.getElementById('bingo-word').textContent = '¡Se acabaron los números!';
+                return;
+            }
+
+            const num = bingoNumbers.pop();
+            bingoCalledNumbers.push(num);
+
+            document.getElementById('bingo-number').textContent = num;
+            document.getElementById('bingo-word').textContent = numberWords[num].toUpperCase();
+
+            // Highlight matching cells
+            document.querySelectorAll('.bingo-cell').forEach(cell => {
+                cell.classList.remove('called');
+                if (parseInt(cell.dataset.num) === num) {
+                    cell.classList.add('called');
+                }
+            });
+
+            // Speak the number
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(numberWords[num]);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function markBingo(idx) {
+            const cell = document.getElementById(`bingo-cell-${idx}`);
+            cell.classList.toggle('marked');
+        }
+
+        function resetBingo() {
+            initBingo();
+        }
+
+        // ============================
+        // REGISTRATION FORM
+        // ============================
+        function submitForm() {
+            const fields = ['form-firstname', 'form-lastname', 'form-age', 'form-country', 'form-nationality', 'form-email'];
+            let allFilled = true;
+
+            fields.forEach(id => {
+                const input = document.getElementById(id);
+                if (!input.value.trim()) {
+                    input.style.borderColor = 'var(--red)';
+                    allFilled = false;
+                } else {
+                    input.style.borderColor = 'var(--green)';
+                }
+            });
+
+            if (allFilled) {
+                document.getElementById('form-result').style.display = 'block';
+            } else {
+                alert('Please complete all fields / Por favor completa todos los campos.');
+            }
+        }
+
+        // ============================
+        // FINAL EVALUATION
+        // ============================
+        const evalQuestions = [
+            {
+                q: '1. Complete: I _____ a student.',
+                options: ['am', 'is', 'are', 'be'],
+                correct: 0
+            },
+            {
+                q: '2. Which greeting do you use at 9:00 AM?',
+                options: ['Good evening', 'Good night', 'Good morning', 'Good afternoon'],
+                correct: 2
+            },
+            {
+                q: '3. Complete: _____ name is Carlos.',
+                options: ['I', 'My', 'Me', 'Mine'],
+                correct: 1
+            },
+            {
+                q: '4. How do you say "15" in English?',
+                options: ['Fifty', 'Fiveteen', 'Fifteen', 'Five'],
+                correct: 2
+            },
+            {
+                q: '5. Complete: She _____ from Mexico.',
+                options: ['am', 'are', 'be', 'is'],
+                correct: 3
+            },
+            {
+                q: '6. Which is correct?',
+                options: ['a apple', 'an apple', 'an book', 'a email'],
+                correct: 1
+            },
+            {
+                q: '7. "Nice to meet you" means:',
+                options: ['Adiós', 'Buenos días', 'Mucho gusto', 'Buenas noches'],
+                correct: 2
+            },
+            {
+                q: '8. Complete: They _____ friends.',
+                options: ['am', 'is', 'are', 'be'],
+                correct: 2
+            },
+            {
+                q: '9. A person from the Dominican Republic is:',
+                options: ['Dominicano', 'Dominican', 'Dominica', 'Dominick'],
+                correct: 1
+            },
+            {
+                q: '10. How do you say "12" in English?',
+                options: ['Twenty', 'Twelve', 'Twelf', 'Ten-two'],
+                correct: 1
+            }
+        ];
+
+        let evalAnswered = {};
+
+        function renderEvaluation() {
+            const container = document.getElementById('eval-questions');
+            evalAnswered = {};
+
+            container.innerHTML = evalQuestions.map((q, i) => `
+                <div class="exercise">
+                    <div class="exercise-question">${q.q}</div>
+                    <div class="exercise-options" id="eval-opts-${i}">
+                        ${q.options.map((opt, j) => `
+                            <button class="option-btn" onclick="selectEvalAnswer(${i}, ${j})">${opt}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectEvalAnswer(qIdx, optIdx) {
+            // Clear previous selection for this question
+            const opts = document.querySelectorAll(`#eval-opts-${qIdx} .option-btn`);
+            opts.forEach(o => {
+                o.style.borderColor = 'var(--border)';
+                o.style.background = 'white';
+                o.style.fontWeight = 'normal';
+            });
+
+            // Highlight selected
+            opts[optIdx].style.borderColor = 'var(--primary)';
+            opts[optIdx].style.background = 'var(--primary-light)';
+            opts[optIdx].style.fontWeight = '600';
+
+            evalAnswered[qIdx] = optIdx;
+        }
+
+        function submitEvaluation() {
+            if (Object.keys(evalAnswered).length < evalQuestions.length) {
+                alert('Por favor responde todas las preguntas antes de enviar.');
+                return;
+            }
+
+            let correct = 0;
+
+            evalQuestions.forEach((q, i) => {
+                const opts = document.querySelectorAll(`#eval-opts-${i} .option-btn`);
+                opts.forEach((o, j) => {
+                    o.classList.add('disabled');
+                    if (j === q.correct) o.classList.add('correct');
+                    if (j === evalAnswered[i] && j !== q.correct) o.classList.add('wrong');
+                });
+                if (evalAnswered[i] === q.correct) correct++;
+            });
+
+            const pct = Math.round((correct / evalQuestions.length) * 100);
+            document.getElementById('eval-score').textContent = `${correct} / ${evalQuestions.length}`;
+
+            const result = document.getElementById('eval-result');
+            result.style.display = 'block';
+
+            let emoji, message, bgColor, textColor;
+
+            if (pct >= 90) {
+                emoji = '🏆'; message = '¡Excelente! Dominas esta unidad.';
+                bgColor = 'var(--green-light)'; textColor = 'var(--green)';
+            } else if (pct >= 70) {
+                emoji = '🌟'; message = '¡Muy bien! Solo unos detalles por mejorar.';
+                bgColor = 'var(--primary-light)'; textColor = 'var(--primary)';
+            } else if (pct >= 50) {
+                emoji = '📚'; message = 'Necesitas repasar algunos temas. ¡Tú puedes!';
+                bgColor = 'var(--yellow-light)'; textColor = 'var(--yellow)';
+            } else {
+                emoji = '💪'; message = 'Repasa la unidad y vuelve a intentarlo. ¡No te rindas!';
+                bgColor = 'var(--red-light)'; textColor = 'var(--red)';
+            }
+
+            result.style.background = bgColor;
+            result.style.color = textColor;
+            result.innerHTML = `
+                <div style="font-size:4rem;margin-bottom:10px;">${emoji}</div>
+                <div style="font-size:1.5rem;font-weight:800;margin-bottom:5px;">${correct} / ${evalQuestions.length} — ${pct}%</div>
+                <div style="font-size:1rem;">${message}</div>
+                <div style="margin-top:15px;">
+                    <button class="btn btn-outline" onclick="resetEvaluation()" style="color:${textColor};border-color:${textColor};">🔄 Intentar de nuevo</button>
+                </div>
+            `;
+
+            document.getElementById('eval-submit').style.display = 'none';
+        }
+
+        function resetEvaluation() {
+            renderEvaluation();
+            document.getElementById('eval-result').style.display = 'none';
+            document.getElementById('eval-submit').style.display = 'inline-flex';
+            document.getElementById('eval-score').textContent = '0 / 10';
+        }
+
+        // ============================
+        // INITIALIZE EVERYTHING
+        // ============================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGreetingExercises();
+            renderListeningExercises();
+            renderAlphabet();
+            renderSpelling();
+            renderNumbers();
+            initMatching();
+            renderGrammarExercises();
+            renderDialogueBlanks();
+            initBingo();
+            renderEvaluation();
+            completedSections.add('overview');
+            updateProgress();
+        });
+
+                // ============================
+        // GREETINGS WITH PRONUNCIATION
+        // ============================
+        let currentGreetingText = '';
+
+        function playGreeting(el, english, phonetic, spanish) {
+            // Visual feedback
+            document.querySelectorAll('.greeting-card').forEach(c => c.classList.remove('playing'));
+            el.classList.add('playing');
+            el.classList.add('pop');
+            setTimeout(() => el.classList.remove('pop'), 300);
+
+            // Update pronunciation display
+            const display = document.getElementById('greeting-display');
+            display.style.display = 'block';
+
+            document.getElementById('greeting-big').textContent = english;
+            document.getElementById('greeting-phonetic').textContent = phonetic;
+            document.getElementById('greeting-spanish').textContent = spanish;
+
+            // Store for replay
+            currentGreetingText = english;
+
+            // Speak with Web Speech API
+            speakEnglish(english);
+
+            // Scroll to display if not visible
+            display.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function replayGreeting() {
+            if (currentGreetingText) {
+                speakEnglish(currentGreetingText);
+            }
+        }
+
+        function speakEnglish(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any current speech
+                speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.75;
+                utterance.pitch = 1;
+
+                // Try to find an English voice
+                const voices = speechSynthesis.getVoices();
+                const englishVoice = voices.find(v => v.lang.startsWith('en-'));
+                if (englishVoice) {
+                    utterance.voice = englishVoice;
+                }
+
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Load voices (needed for some browsers)
+        if ('speechSynthesis' in window) {
+            speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+        }
+
+        function practiceAllGreetings() {
+            const greetings = [
+                'Hello', 'Hi', 'Good morning', 'Good afternoon', 'Good evening',
+                'Goodbye', 'Good night', 'See you later', 'See you tomorrow',
+                'Nice to meet you', 'How are you', 'I am fine thank you',
+                'My name is', 'Where are you from', 'Have a nice day'
+            ];
+
+            let index = 0;
+
+            function speakNext() {
+                if (index < greetings.length) {
+                    speakEnglish(greetings[index]);
+                    document.getElementById('greeting-big').textContent = greetings[index];
+                    document.getElementById('greeting-display').style.display = 'block';
+                    index++;
+                    setTimeout(speakNext, 2500);
+                }
+            }
+
+            speakNext();
+        }
+
+        // ============================
+        // LISTENING EXERCISES
+        // ============================
+        const listeningExercises = [
+            {
+                audio: 'Good morning',
+                q: 'Escucha y selecciona lo que oyes:',
+                options: ['Good evening', 'Good morning', 'Good night', 'Good afternoon'],
+                correct: 1
+            },
+            {
+                audio: 'Nice to meet you',
+                q: 'Escucha y selecciona lo que oyes:',
+                options: ['See you later', 'How are you', 'Nice to meet you', 'Goodbye'],
+                correct: 2
+            },
+            {
+                audio: 'Where are you from',
+                q: 'Escucha y selecciona lo que oyes:',
+                options: ['What is your name', 'How old are you', 'Where are you from', 'How are you'],
+                correct: 2
+            },
+            {
+                audio: 'See you tomorrow',
+                q: 'Escucha y selecciona lo que oyes:',
+                options: ['See you later', 'Good night', 'Have a nice day', 'See you tomorrow'],
+                correct: 3
+            },
+            {
+                audio: 'I am fine thank you',
+                q: 'Escucha y selecciona lo que oyes:',
+                options: ['My name is Pedro', 'I am fine thank you', 'Nice to meet you', 'I am from Mexico'],
+                correct: 1
+            }
+        ];
+
+        function renderListeningExercises() {
+            const container = document.getElementById('listening-exercises');
+            container.innerHTML = listeningExercises.map((ex, i) => `
+                <div class="exercise">
+                    <div class="exercise-label">Listening ${i + 1}</div>
+                    <div style="text-align:center;margin-bottom:15px;">
+                        <button class="btn btn-primary" onclick="playListeningAudio(${i})" style="font-size:1.2rem;padding:12px 30px;">
+                            🔊 Escuchar
+                        </button>
+                        <button class="btn btn-outline" onclick="playListeningAudioSlow(${i})" style="margin-left:8px;padding:12px 20px;">
+                            🐢 Lento
+                        </button>
+                    </div>
+                    <div class="exercise-question">${ex.q}</div>
+                    <div class="exercise-options" id="listen-opts-${i}">
+                        ${ex.options.map((opt, j) => `
+                            <button class="option-btn" onclick="checkListening(${i}, ${j})">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <div class="exercise-feedback" id="listen-fb-${i}"></div>
+                </div>
+            `).join('');
+        }
+
+        function playListeningAudio(idx) {
+            const ex = listeningExercises[idx];
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(ex.audio);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                const voices = speechSynthesis.getVoices();
+                const englishVoice = voices.find(v => v.lang.startsWith('en-'));
+                if (englishVoice) utterance.voice = englishVoice;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function playListeningAudioSlow(idx) {
+            const ex = listeningExercises[idx];
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(ex.audio);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.45;
+                const voices = speechSynthesis.getVoices();
+                const englishVoice = voices.find(v => v.lang.startsWith('en-'));
+                if (englishVoice) utterance.voice = englishVoice;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function checkListening(exIdx, optIdx) {
+            const ex = listeningExercises[exIdx];
+            const opts = document.querySelectorAll(`#listen-opts-${exIdx} .option-btn`);
+            const fb = document.getElementById(`listen-fb-${exIdx}`);
+
+            opts.forEach((o, i) => {
+                o.classList.add('disabled');
+                if (i === ex.correct) o.classList.add('correct');
+                if (i === optIdx && i !== ex.correct) o.classList.add('wrong');
+            });
+
+            if (optIdx === ex.correct) {
+                fb.textContent = '✅ ¡Correcto! Well done!';
+                fb.className = 'exercise-feedback feedback-correct';
+            } else {
+                fb.textContent = '❌ Incorrecto. La respuesta era: ' + ex.options[ex.correct];
+                fb.className = 'exercise-feedback feedback-wrong';
+            }
+        }
+    </script>
+</body>
+</html>
